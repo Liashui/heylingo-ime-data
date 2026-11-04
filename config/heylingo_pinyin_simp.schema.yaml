@@ -6,6 +6,7 @@ __include: terra_pinyin.schema:/
 __patch:
   - switches/@2/reset: 1
   - translator/prism: heylingo_pinyin_simp
+  - simplifier/opencc_config: t2s.json
   - menu/page_size: 9
 
 schema:

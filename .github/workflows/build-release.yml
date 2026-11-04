@@ -41,6 +41,7 @@ jobs:
           unzip -Z1 dist/heylingo-rime-zh-Hans.zip | grep -qx 'build/heylingo_pinyin_simp.schema.yaml'
           unzip -Z1 dist/heylingo-rime-zh-Hans.zip | grep -qx 'build/heylingo_pinyin_simp.prism.bin'
           unzip -Z1 dist/heylingo-rime-zh-Hans.zip | grep -qx 'build/terra_pinyin.table.bin'
+          unzip -p dist/heylingo-rime-zh-Hans.zip build/heylingo_pinyin_simp.schema.yaml | grep -q 'opencc_config: t2s.json'
 
       - name: Publish GitHub release
         env:
