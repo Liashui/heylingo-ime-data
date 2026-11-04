@@ -1,0 +1,14 @@
+# Rime schema: HeyLingo Simplified Chinese Pinyin.
+# Inherit Terra Pinyin's spelling and phrase rules, then make its OpenCC
+# simplification switch active for every new keyboard session.
+__include: terra_pinyin.schema:/
+
+__patch:
+  - switches/@2/reset: 1
+  - translator/prism: heylingo_pinyin_simp
+  - menu/page_size: 9
+
+schema:
+  schema_id: heylingo_pinyin_simp
+  name: HeyLingo Simplified Chinese Pinyin
+  version: "1.0"

@@ -1,7 +1,7 @@
 # HeyLingo IME data
 
 This repository produces **data-only** Rime packages for HeyLingo's English,
-Japanese, and Traditional Chinese keyboards.  It intentionally does not distribute executable
+Japanese, Traditional Chinese, and Simplified Chinese keyboards.  It intentionally does not distribute executable
 code: the iOS app embeds the reviewed `librime` binary, while this repository
 downloads upstream source data, compiles it with `rime_deployer`, and publishes
 the resulting tables as GitHub Release assets.
@@ -16,6 +16,8 @@ Each release contains these additive packages:
   dictionaries, and compiled tables.
 - `heylingo-rime-zh-Hant.zip` — Bopomofo / Taiwan Traditional Chinese schema,
   dictionary, and compiled tables.
+- `heylingo-rime-zh-Hans.zip` — Pinyin / Simplified Chinese schema, dictionary,
+  and compiled tables; independently installable from the Traditional package.
 - `manifest.json` — release version, source commits, asset URLs, sizes, and
   SHA-256 hashes.  The iOS host app downloads this file first and verifies every
   archive before installing it into its App Group container.

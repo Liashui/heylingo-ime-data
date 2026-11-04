@@ -69,6 +69,7 @@ awk 'BEGIN { FS="\t" } /^\.\.\./ { data = 1; next } !data || /^#/ || NF < 1 { ne
 cp "${ROOT}/config/heylingo_english.schema.yaml" "${SHARED}/heylingo_english.schema.yaml"
 cp -R "${SOURCE}/rime-japanese"/*.dict.yaml "${SHARED}/"
 cp "${ROOT}/config/heylingo_japanese.schema.yaml" "${SHARED}/heylingo_japanese.schema.yaml"
+cp "${ROOT}/config/heylingo_pinyin_simp.schema.yaml" "${SHARED}/heylingo_pinyin_simp.schema.yaml"
 
 # OpenCC config files refer to sibling dictionary files.  Keep their directory
 # layout intact so librime can resolve traditional-character conversions.
@@ -78,6 +79,7 @@ cp -R /usr/share/opencc/. "${SHARED}/opencc/"
 "${RIME_DEPLOYER}" --compile "${SHARED}/bopomofo_tw.schema.yaml" "${USER_DATA}" "${SHARED}" "${STAGING}"
 "${RIME_DEPLOYER}" --compile "${SHARED}/heylingo_english.schema.yaml" "${USER_DATA}" "${SHARED}" "${STAGING}"
 "${RIME_DEPLOYER}" --compile "${SHARED}/heylingo_japanese.schema.yaml" "${USER_DATA}" "${SHARED}" "${STAGING}"
+"${RIME_DEPLOYER}" --compile "${SHARED}/heylingo_pinyin_simp.schema.yaml" "${USER_DATA}" "${SHARED}" "${STAGING}"
 
 # rime_deployer writes generated schemas and tables to its staging directory.
 # Release clients expect the standard shared-data `build/` layout.
@@ -132,6 +134,23 @@ copy_data "${SOURCE}/rime-essay" "${ZH_HANT_PACKAGE}"
 mkdir -p "${ZH_HANT_PACKAGE}/build"
 find "${SHARED}/build" -maxdepth 1 -type f \( -name 'bopomofo_tw.*' -o -name 'terra_pinyin.*' \) -exec cp {} "${ZH_HANT_PACKAGE}/build/" \;
 (cd "${ZH_HANT_PACKAGE}" && zip -qr "${DIST}/heylingo-rime-zh-Hant.zip" .)
+
+# The simplified keyboard is independently installable. It includes the Terra
+# Pinyin source data and its compiled table even if Traditional Chinese has
+# never been downloaded on the device.
+ZH_HANS_PACKAGE="${WORK}/package-zh-Hans"
+copy_data "${SOURCE}/rime-terra-pinyin" "${ZH_HANS_PACKAGE}"
+copy_data "${SOURCE}/rime-essay" "${ZH_HANS_PACKAGE}"
+cp "${SHARED}/heylingo_pinyin_simp.schema.yaml" "${ZH_HANS_PACKAGE}/"
+mkdir -p "${ZH_HANS_PACKAGE}/build"
+for artifact in \
+  heylingo_pinyin_simp.schema.yaml \
+  heylingo_pinyin_simp.prism.bin \
+  terra_pinyin.table.bin; do
+  test -s "${SHARED}/build/${artifact}"
+  cp "${SHARED}/build/${artifact}" "${ZH_HANS_PACKAGE}/build/"
+done
+(cd "${ZH_HANS_PACKAGE}" && zip -qr "${DIST}/heylingo-rime-zh-Hans.zip" .)
 
 jq -n \
   --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
